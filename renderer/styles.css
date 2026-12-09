@@ -1,0 +1,169 @@
+/* Ednid Writer : thème sombre par défaut, clair si le launcher le demande */
+:root {
+  --bg: #1b1c22;
+  --bg-2: #23252d;
+  --bg-3: #2c2f38;
+  --line: #3a3e4a;
+  --text: #e8e8ee;
+  --muted: #8b90a0;
+  --accent: #8f6bff;
+  --accent-soft: rgba(143, 107, 255, .16);
+  --paper: #ffffff;
+  --paper-text: #1d1f26;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bg: #e7e9ef;
+  --bg-2: #f5f6f9;
+  --bg-3: #e2e5ec;
+  --line: #cfd3dd;
+  --text: #1e2029;
+  --muted: #666b7a;
+  --accent-soft: rgba(143, 107, 255, .14);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+button:hover { background: var(--bg-3); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+select {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 6px; }
+.muted { color: var(--muted); }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; color: var(--accent); letter-spacing: .2px; margin-right: 6px; }
+.menu { display: flex; gap: 2px; flex-wrap: wrap; }
+.account { margin-left: auto; font-size: 13px; color: var(--muted); }
+.account .ednid-avatar { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.account .ednid-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account .ednid-avatar span { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar button.active { background: var(--accent-soft); color: var(--accent); }
+.color { display: inline-flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.color:hover { background: var(--bg-3); }
+.color input { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+.workspace {
+  flex: 1;
+  overflow: auto;
+  padding: 28px 16px 40px;
+}
+.page-wrap { max-width: 816px; margin: 0 auto; }
+.doc-title {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 4px 2px 12px;
+  color: var(--text);
+}
+.page {
+  min-height: 1056px; /* une page A4 à l'écran */
+  background: var(--paper);
+  color: var(--paper-text);
+  padding: 96px 96px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  font-family: Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  outline: none;
+  word-wrap: break-word;
+}
+.page:empty::before { content: "Commence à écrire…"; color: #9aa0ad; }
+.page h1 { font-size: 24pt; margin: .6em 0 .3em; }
+.page h2 { font-size: 18pt; margin: .6em 0 .3em; }
+.page h3 { font-size: 14pt; margin: .6em 0 .3em; }
+.page blockquote { margin: .6em 0; padding: .2em 1em; border-left: 3px solid #b9a6ff; color: #444a5a; }
+.page a { color: #4a3fb8; }
+.page hr { border: 0; border-top: 1px solid #c9ccd6; margin: 1em 0; }
+.page table { border-collapse: collapse; }
+.page td, .page th { border: 1px solid #c9ccd6; padding: 4px 8px; }
+
+.statusbar {
+  display: flex;
+  gap: 18px;
+  padding: 5px 14px;
+  font-size: 12px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.statusbar #fileState { margin-left: auto; }
+
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  z-index: 10;
+}
+.toast.error { border-color: #d6556b; }
+
+/* Boîte « modifications non enregistrées » */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal[hidden] { display: none; }
+.modal-box {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+  max-width: 420px;
+  width: calc(100% - 40px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+.modal-box h2 { font-size: 16px; margin: 0 0 8px; }
+.modal-box p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.modal-actions button.primary { border-color: var(--accent); background: var(--accent-soft); }

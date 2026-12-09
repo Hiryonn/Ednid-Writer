@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Ednid Writer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ednid Writer</div>
+    <div class="menu">
+      <button id="btnNew" title="Nouveau document (Ctrl+N)">Nouveau</button>
+      <button id="btnOpen" title="Ouvrir (Ctrl+O)">Ouvrir</button>
+      <button id="btnSave" title="Enregistrer (Ctrl+S)">Enregistrer</button>
+      <button id="btnSaveAs" title="Enregistrer sous (Ctrl+Maj+S)">Enregistrer sous</button>
+      <span class="sep"></span>
+      <button id="btnExportPdf" title="Exporter en PDF (Ctrl+P)">PDF</button>
+      <button id="btnExportHtml" title="Exporter en HTML">HTML</button>
+      <button id="btnExportTxt" title="Exporter en texte brut">TXT</button>
+    </div>
+    <div id="ednidAccount" class="account"></div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Mise en forme">
+    <button data-cmd="undo" title="Annuler (Ctrl+Z)">↶</button>
+    <button data-cmd="redo" title="Rétablir (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <select id="fontFace" title="Police">
+      <option value="Arial">Arial</option>
+      <option value="Calibri">Calibri</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+    <select id="fontSize" title="Taille">
+      <option value="2">Petit</option>
+      <option value="3" selected>Normal</option>
+      <option value="4">Moyen</option>
+      <option value="5">Grand</option>
+      <option value="6">Très grand</option>
+      <option value="7">Énorme</option>
+    </select>
+    <span class="sep"></span>
+    <button data-cmd="bold" title="Gras (Ctrl+G)"><b>G</b></button>
+    <button data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button data-cmd="underline" title="Souligné (Ctrl+U)"><u>S</u></button>
+    <button data-cmd="strikeThrough" title="Barré"><s>B</s></button>
+    <label class="color" title="Couleur du texte">A <input type="color" id="foreColor" value="#e8e8ee"></label>
+    <label class="color" title="Surlignage">▮ <input type="color" id="hiliteColor" value="#fff176"></label>
+    <span class="sep"></span>
+    <select id="blockStyle" title="Style de paragraphe">
+      <option value="p">Texte normal</option>
+      <option value="h1">Titre 1</option>
+      <option value="h2">Titre 2</option>
+      <option value="h3">Titre 3</option>
+      <option value="blockquote">Citation</option>
+    </select>
+    <button data-cmd="insertUnorderedList" title="Liste à puces">• Liste</button>
+    <button data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
+    <span class="sep"></span>
+    <button data-cmd="justifyLeft" title="Aligner à gauche">⇤</button>
+    <button data-cmd="justifyCenter" title="Centrer">↔</button>
+    <button data-cmd="justifyRight" title="Aligner à droite">⇥</button>
+    <button data-cmd="justifyFull" title="Justifier">≡</button>
+    <span class="sep"></span>
+    <button id="btnLink" title="Insérer un lien">Lien</button>
+    <button data-cmd="insertHorizontalRule" title="Ligne horizontale">—</button>
+    <button data-cmd="removeFormat" title="Effacer la mise en forme">Effacer</button>
+  </div>
+
+  <main class="workspace">
+    <div class="page-wrap">
+      <input id="docTitle" class="doc-title" placeholder="Titre du document" maxlength="120" spellcheck="false">
+      <div id="page" class="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document"></div>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="stats">0 mot</span>
+    <span id="saveState" class="muted"></span>
+    <span id="fileState" class="muted">Nouveau document</span>
+  </footer>
+
+  <div id="unsaved" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="unsavedTitle">
+    <div class="modal-box">
+      <h2 id="unsavedTitle">Modifications non enregistrées</h2>
+      <p>Ce document a des modifications qui ne sont pas enregistrées. Que voulez-vous faire ?</p>
+      <div class="modal-actions">
+        <button id="unsavedCancel">Annuler</button>
+        <button id="unsavedDiscard">Ne pas enregistrer</button>
+        <button id="unsavedSave" class="primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/ednid-ui.js"></script>
+  <script src="sanitize.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
