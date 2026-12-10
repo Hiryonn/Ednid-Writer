@@ -22,6 +22,13 @@ contextBridge.exposeInMainWorld('app', {
   writeFile: (file, text) => ipcRenderer.invoke('file:write', file, text),
   saveBase64: (opts) => ipcRenderer.invoke('dialog:save-base64', opts),
   exportPdf: (opts) => ipcRenderer.invoke('export:pdf', opts),
+  exportDocx: (model) => ipcRenderer.invoke('export:docx', model),
+  print: (opts) => ipcRenderer.invoke('print', opts),
+  pickImage: () => ipcRenderer.invoke('dialog:image'),
+  // Menu clic droit : la page dit ce qui est sous la souris, le menu renvoie l'action choisie
+  ctxInfo: (info) => ipcRenderer.send('ctx:info', info),
+  onCtxAction: (cb) => ipcRenderer.on('ctx:action', (_e, a) => cb(a)),
+  openExternal: (url) => ipcRenderer.invoke('shell:open-external', url),
   reveal: (file) => ipcRenderer.invoke('shell:reveal', file),
   readStore: (name) => ipcRenderer.invoke('store:read', name),
   writeStore: (name, text) => ipcRenderer.invoke('store:write', name, text),

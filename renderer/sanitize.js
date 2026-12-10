@@ -6,10 +6,17 @@
   const ALLOWED = new Set([
     'p', 'div', 'br', 'h1', 'h2', 'h3', 'h4', 'b', 'strong', 'i', 'em', 'u', 's', 'strike',
     'span', 'font', 'ul', 'ol', 'li', 'a', 'blockquote', 'hr', 'mark', 'sub', 'sup', 'table', 'thead', 'tbody', 'tr', 'td', 'th',
+    'img', 'pre', 'code', 'figure', 'figcaption', 'caption', 'colgroup', 'col',
   ]);
+  // Images : seulement celles intégrées au document (data:), jamais d'adresse distante
+  const IMG_SRC = /^data:image\/(png|jpe?g|gif|webp|bmp);base64,[a-z0-9+/=\s]+$/i;
+  // Classes connues d'Ednid Writer (saut de page, sommaire)
+  const CLASSES = new Set(['saut-page', 'sommaire', 'sommaire-1', 'sommaire-2', 'sommaire-3', 'img-gauche', 'img-droite', 'img-centre']);
   // Tags dont on garde le contenu seulement si on les connaît ; le reste est supprimé avec son contenu
-  const DROP = new Set(['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'img', 'video', 'audio', 'link', 'meta', 'base', 'form', 'input', 'button', 'textarea', 'select', 'template', 'noscript']);
-  const STYLE_OK = ['color', 'background-color', 'font-size', 'font-family', 'text-align', 'font-weight', 'font-style', 'text-decoration'];
+  const DROP = new Set(['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'video', 'audio', 'link', 'meta', 'base', 'form', 'input', 'button', 'textarea', 'select', 'template', 'noscript']);
+  const STYLE_OK = ['color', 'background-color', 'font-size', 'font-family', 'text-align', 'font-weight', 'font-style', 'text-decoration',
+    'line-height', 'margin-left', 'margin-top', 'margin-bottom', 'text-indent', 'padding-left', 'width', 'height', 'vertical-align',
+    'list-style-type', 'border', 'text-transform'];
   const COLOR = /^(#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]{3,20}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))$/i;
   const SAFE_VALUE = /^[\w\s#.,%()'"-]{1,60}$/;
 
@@ -38,6 +45,14 @@
       const face = el.getAttribute('face');
       if (face && SAFE_VALUE.test(face)) keep.face = face;
     }
+    if (tag === 'img') {
+      const src = (el.getAttribute('src') || '').trim();
+      if (IMG_SRC.test(src)) keep.src = src.replace(/\s+/g, '');
+      const alt = el.getAttribute('alt');
+      if (alt) keep.alt = alt.slice(0, 200);
+    }
+    const cls = (el.getAttribute('class') || '').split(/\s+/).filter((c) => CLASSES.has(c));
+    if (cls.length) keep.class = cls.join(' ');
     if (tag === 'td' || tag === 'th') {
       for (const a of ['colspan', 'rowspan']) {
         const v = el.getAttribute(a);
@@ -65,6 +80,7 @@
         continue;
       }
       cleanAttrs(child, tag);
+      if (tag === 'img' && !child.getAttribute('src')) child.remove(); // image distante ou invalide
     }
   }
 

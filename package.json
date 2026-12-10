@@ -1,8 +1,8 @@
 {
   "name": "ednid-writer",
   "productName": "Ednid Writer",
-  "version": "1.0.0",
-  "description": "Traitement de texte dans l'esprit de Word : mise en forme, titres, listes, export PDF.",
+  "version": "1.1.0",
+  "description": "Traitement de texte dans l'esprit de Word : mise en forme, tableaux, images, mise en page, import et export Word et PDF.",
   "main": "main.js",
   "author": "Ednid Factory",
   "license": "UNLICENSED",
@@ -46,5 +46,9 @@
       ],
       "icon": "build/icon.ico"
     }
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "mammoth": "^1.13.1"
   }
 }

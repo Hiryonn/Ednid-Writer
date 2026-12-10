@@ -11,13 +11,17 @@
     <div class="brand">Ednid Writer</div>
     <div class="menu">
       <button id="btnNew" title="Nouveau document (Ctrl+N)">Nouveau</button>
-      <button id="btnOpen" title="Ouvrir (Ctrl+O)">Ouvrir</button>
+      <button id="btnOpen" title="Ouvrir un document Ednid Writer, Word (.docx), HTML ou texte (Ctrl+O)">Ouvrir</button>
       <button id="btnSave" title="Enregistrer (Ctrl+S)">Enregistrer</button>
       <button id="btnSaveAs" title="Enregistrer sous (Ctrl+Maj+S)">Enregistrer sous</button>
       <span class="sep"></span>
-      <button id="btnExportPdf" title="Exporter en PDF (Ctrl+P)">PDF</button>
+      <button id="btnPrint" title="Imprimer (Ctrl+P)">Imprimer</button>
+      <button id="btnExportPdf" title="Exporter en PDF (Ctrl+Maj+P)">PDF</button>
+      <button id="btnExportDocx" title="Exporter en document Word (.docx)">Word</button>
       <button id="btnExportHtml" title="Exporter en HTML">HTML</button>
       <button id="btnExportTxt" title="Exporter en texte brut">TXT</button>
+      <span class="sep"></span>
+      <button id="btnPageSetup" title="Format, orientation, marges, en-tête, pied de page, numéros de page">Mise en page</button>
     </div>
     <div id="ednidAccount" class="account"></div>
   </header>
@@ -26,61 +30,128 @@
     <button data-cmd="undo" title="Annuler (Ctrl+Z)">↶</button>
     <button data-cmd="redo" title="Rétablir (Ctrl+Y)">↷</button>
     <span class="sep"></span>
-    <select id="fontFace" title="Police">
-      <option value="Arial">Arial</option>
-      <option value="Calibri">Calibri</option>
-      <option value="Georgia">Georgia</option>
-      <option value="Times New Roman">Times New Roman</option>
-      <option value="Verdana">Verdana</option>
-      <option value="Courier New">Courier New</option>
-    </select>
-    <select id="fontSize" title="Taille">
-      <option value="2">Petit</option>
-      <option value="3" selected>Normal</option>
-      <option value="4">Moyen</option>
-      <option value="5">Grand</option>
-      <option value="6">Très grand</option>
-      <option value="7">Énorme</option>
-    </select>
-    <span class="sep"></span>
-    <button data-cmd="bold" title="Gras (Ctrl+G)"><b>G</b></button>
-    <button data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
-    <button data-cmd="underline" title="Souligné (Ctrl+U)"><u>S</u></button>
-    <button data-cmd="strikeThrough" title="Barré"><s>B</s></button>
-    <label class="color" title="Couleur du texte">A <input type="color" id="foreColor" value="#e8e8ee"></label>
-    <label class="color" title="Surlignage">▮ <input type="color" id="hiliteColor" value="#fff176"></label>
-    <span class="sep"></span>
     <select id="blockStyle" title="Style de paragraphe">
       <option value="p">Texte normal</option>
       <option value="h1">Titre 1</option>
       <option value="h2">Titre 2</option>
       <option value="h3">Titre 3</option>
+      <option value="h4">Titre 4</option>
       <option value="blockquote">Citation</option>
+      <option value="pre">Code</option>
     </select>
+    <select id="fontFace" title="Police">
+      <option value="Arial">Arial</option>
+      <option value="Calibri">Calibri</option>
+      <option value="Cambria">Cambria</option>
+      <option value="Comic Sans MS">Comic Sans MS</option>
+      <option value="Consolas">Consolas</option>
+      <option value="Courier New">Courier New</option>
+      <option value="Garamond">Garamond</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Segoe UI">Segoe UI</option>
+      <option value="Tahoma">Tahoma</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Trebuchet MS">Trebuchet MS</option>
+      <option value="Verdana">Verdana</option>
+    </select>
+    <input id="fontSize" class="font-size" list="fontSizes" value="12" title="Taille en points (Ctrl+Maj+> / Ctrl+Maj+<)" inputmode="decimal" maxlength="4">
+    <datalist id="fontSizes">
+      <option value="8"><option value="9"><option value="10"><option value="11"><option value="12"><option value="14"><option value="16">
+      <option value="18"><option value="20"><option value="24"><option value="28"><option value="32"><option value="36"><option value="48"><option value="72">
+    </datalist>
+    <span class="sep"></span>
+    <button data-cmd="bold" title="Gras (Ctrl+G ou Ctrl+B)"><b>G</b></button>
+    <button data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button data-cmd="underline" title="Souligné (Ctrl+U)"><u>S</u></button>
+    <button data-cmd="strikeThrough" title="Barré"><s>B</s></button>
+    <button data-cmd="superscript" title="Exposant (Ctrl+Maj+=)">x²</button>
+    <button data-cmd="subscript" title="Indice (Ctrl+=)">x₂</button>
+    <select id="caseMenu" title="Changer la casse" class="compact">
+      <option value="" selected>Aa</option>
+      <option value="upper">MAJUSCULES</option>
+      <option value="lower">minuscules</option>
+      <option value="title">Première Lettre En Majuscule</option>
+      <option value="sentence">Début de phrase en majuscule</option>
+    </select>
+    <label class="color" title="Couleur du texte">A <input type="color" id="foreColor" value="#c62828"></label>
+    <label class="color" title="Surlignage">▮ <input type="color" id="hiliteColor" value="#fff176"></label>
+    <button id="btnPainter" title="Reproduire la mise en forme : clique ici, puis sélectionne le texte à mettre en forme">🖌</button>
+    <button data-cmd="removeFormat" title="Effacer la mise en forme (Ctrl+Espace)">Effacer</button>
+    <span class="sep"></span>
     <button data-cmd="insertUnorderedList" title="Liste à puces">• Liste</button>
     <button data-cmd="insertOrderedList" title="Liste numérotée">1. Liste</button>
+    <button id="btnOutdent" title="Diminuer le retrait (Maj+Tab dans une liste)">⇠</button>
+    <button id="btnIndent" title="Augmenter le retrait (Tab dans une liste)">⇢</button>
     <span class="sep"></span>
-    <button data-cmd="justifyLeft" title="Aligner à gauche">⇤</button>
-    <button data-cmd="justifyCenter" title="Centrer">↔</button>
-    <button data-cmd="justifyRight" title="Aligner à droite">⇥</button>
-    <button data-cmd="justifyFull" title="Justifier">≡</button>
+    <button data-cmd="justifyLeft" title="Aligner à gauche (Ctrl+Maj+L)">⇤</button>
+    <button data-cmd="justifyCenter" title="Centrer (Ctrl+E)">↔</button>
+    <button data-cmd="justifyRight" title="Aligner à droite (Ctrl+Maj+R)">⇥</button>
+    <button data-cmd="justifyFull" title="Justifier (Ctrl+J)">≡</button>
+    <select id="lineHeight" title="Interligne" class="compact">
+      <option value="" selected>↕</option>
+      <option value="1">Simple (1,0)</option>
+      <option value="1.15">1,15</option>
+      <option value="1.5">1,5</option>
+      <option value="2">Double (2,0)</option>
+      <option value="2.5">2,5</option>
+      <option value="3">3,0</option>
+    </select>
     <span class="sep"></span>
-    <button id="btnLink" title="Insérer un lien">Lien</button>
-    <button data-cmd="insertHorizontalRule" title="Ligne horizontale">—</button>
-    <button data-cmd="removeFormat" title="Effacer la mise en forme">Effacer</button>
+    <select id="insertMenu" title="Insérer" class="compact">
+      <option value="" selected>Insérer…</option>
+      <option value="image">Image…</option>
+      <option value="table">Tableau…</option>
+      <option value="link">Lien… (Ctrl+K)</option>
+      <option value="pagebreak">Saut de page (Ctrl+Entrée)</option>
+      <option value="hr">Ligne horizontale</option>
+      <option value="toc">Table des matières</option>
+      <option value="date">Date du jour</option>
+      <option value="symbol">Caractère spécial…</option>
+    </select>
+    <button id="btnFind" title="Rechercher et remplacer (Ctrl+F, Ctrl+H)">🔍</button>
+    <button id="btnOutline" title="Volet Plan : les titres du document">Plan</button>
   </div>
 
-  <main class="workspace">
-    <div class="page-wrap">
-      <input id="docTitle" class="doc-title" placeholder="Titre du document" maxlength="120" spellcheck="false">
-      <div id="page" class="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document"></div>
-    </div>
-  </main>
+  <div id="findBar" class="findbar" hidden>
+    <input id="findText" placeholder="Rechercher" spellcheck="false">
+    <input id="replaceText" placeholder="Remplacer par" spellcheck="false">
+    <label title="Respecter les majuscules et minuscules"><input type="checkbox" id="findCase"> Aa</label>
+    <label title="Mot entier uniquement"><input type="checkbox" id="findWord"> Mot entier</label>
+    <button id="findPrev" title="Précédent (Maj+Entrée)">▲</button>
+    <button id="findNext" title="Suivant (Entrée)">▼</button>
+    <span id="findCount" class="muted"></span>
+    <button id="replaceOne">Remplacer</button>
+    <button id="replaceAll">Tout remplacer</button>
+    <button id="findClose" title="Fermer (Échap)">✕</button>
+  </div>
+
+  <div class="body-row">
+    <aside id="outline" class="outline" hidden>
+      <div class="outline-head">Plan du document</div>
+      <div id="outlineList" class="outline-list"></div>
+    </aside>
+    <main class="workspace" id="workspace">
+      <div class="page-wrap" id="pageWrap">
+        <input id="docTitle" class="doc-title" placeholder="Titre du document" maxlength="120" spellcheck="false">
+        <div id="paper" class="paper">
+          <div id="paperHeader" class="paper-band paper-header"></div>
+          <div id="page" class="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document"></div>
+          <div id="paperFooter" class="paper-band paper-footer"></div>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <footer class="statusbar">
     <span id="stats">0 mot</span>
+    <span id="selStats" class="muted"></span>
     <span id="saveState" class="muted"></span>
     <span id="fileState" class="muted">Nouveau document</span>
+    <span class="zoom">
+      <button id="zoomOut" title="Zoom arrière (Ctrl+molette)">−</button>
+      <button id="zoomReset" title="Revenir à 100 %">100 %</button>
+      <button id="zoomIn" title="Zoom avant (Ctrl+molette)">+</button>
+    </span>
   </footer>
 
   <div id="unsaved" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="unsavedTitle">
@@ -95,8 +166,22 @@
     </div>
   </div>
 
+  <!-- Boîte générique (lien, tableau, mise en page, caractères spéciaux) : remplie par app.js -->
+  <div id="dialog" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="modal-box">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody" class="dialog-body"></div>
+      <div class="modal-actions">
+        <button id="dialogCancel">Annuler</button>
+        <button id="dialogOk" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/ednid-ui.js"></script>
+  <script src="vendor/historique.js"></script>
   <script src="sanitize.js"></script>
+  <script src="docx-model.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
