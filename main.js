@@ -329,6 +329,9 @@ ipcMain.handle('app:info', () => ({ name: APP_NAME, version: app.getVersion() })
 // son « Annuler » court-circuitait l'historique d'Ednid Writer. Ctrl+Z / Ctrl+Y sont gérés par la page.
 function buildAppMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(process.platform === 'darwin' ? [
+      { label: app.name, submenu: [{ role: 'hide', label: 'Masquer' }, { role: 'hideOthers', label: 'Masquer les autres' }, { role: 'unhide', label: 'Tout afficher' }, { type: 'separator' }, { role: 'quit', label: 'Quitter' }] },
+    ] : []),
     {
       label: 'Édition',
       submenu: [
@@ -359,9 +362,6 @@ app.whenReady().then(() => {
   createWindow();
   // Lancé depuis le launcher avec « Reprendre » : on envoie la demande une fois la page chargée
   win.webContents.once('did-finish-load', () => ednid.handleArgv(process.argv));
-  app.on('activate', () => { if (!win) createWindow(); });
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
-});
+app.on('window-all-closed', () => app.quit()); // une seule fenêtre : on quitte aussi sur Mac
