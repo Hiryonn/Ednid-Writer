@@ -1,0 +1,1 @@
+{ "package": "com.ednidfactory.writer", "nom": "Ednid Writer", "fond": "#3e6ee0", "barre": ".topbar", "remplace": { "mammoth": "mammoth.js" } }
